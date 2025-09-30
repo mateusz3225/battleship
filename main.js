@@ -39,9 +39,9 @@ class Gameboard {
             
         }
         
-        //if (array === ArrayOfCellsP1) {
+        if (array === ArrayOfCellsP1) {
         this.ShipDomDisplay(y,x,shiplength,array);
-        //}
+        }
     }
     recieveAttack(y,x) {
         if (this.grid[y][x]) {
@@ -49,7 +49,7 @@ class Gameboard {
             if(this.checkforWin()) {
                 return 'the winner is ...'
             }
-            //alert(`Oh no! The ship was hit.`);
+            
             return `Oh no! The ship was hit.`;
         }
         else {
@@ -91,7 +91,7 @@ class Gameboard {
             array[found].classList.add('MISS');
         }
         if(result === 'the winner is ...') {
-            alert(`the winner is! I dont know yet`);
+            
             InputPlayerScreen.classList.remove('hide');
             GridPlayer1.innerHTML='';
             GridPlayer2.innerHTML='';
@@ -115,16 +115,28 @@ class Players {
         this.Gameboard = new Gameboard;
         this.AllowedToStrike = AllowedToStrike;
     }
-    TurnBasedLogic() {
-       
-    }
+    StartComputerTurn() {
+     setTimeout(() => {
+        let initX = Math.floor(Math.random()*9);
+        let initY = Math.floor(Math.random()*9);
+     let found = initY*10+initX;
+     while(!ArrayOfCellsP1[found].classList.contains('cellP1')) {
+        initX = Math.floor(Math.random()*9);
+        initY = Math.floor(Math.random()*9);
+         found = initY*10+initX;
+     }
+    let result = player1.Gameboard.recieveAttack(initY,initX);
+     if (result === 'the winner is ...') {alert(`the winner is Computer`)};
+    player1.Gameboard.resultInterpretation(result,found,ArrayOfCellsP1,initY,initX,InputPlayerScreen);
+    player2.AllowedToStrike = false;
+    player1.AllowedToStrike = true;
+    ShowTurn.innerHTML = `Turn: ${player1.name}`;
+    ArrayOfCellsP1[found].classList.remove('cellP1');
+    ArrayOfCellsP1[found].classList.add('nonavailable');
+
+    },665)};
 }
-//const Player1 = new Players;
-//const Player2 = new Players;
-// 0-9  (y,x,length)
-//Player1.Gameboard.populate(0,1,2); //y = 1
-//Player1.Gameboard.populate(2,1,3); //y = 2
-//Player1.Gameboard.populate(3,1,4); //y = 3
+
 
 if (typeof module === 'object') {
     module.exports = {Gameboard,Players,Ship};
