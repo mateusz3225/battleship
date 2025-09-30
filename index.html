@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="content">
+        <div id ='InputPlayerScreen'>
+            Insert player's name:<input type="text" class="NameOf1st" VALUE="player1">
+            <p>Insert Starting Ships:</p>
+            <div id="flex-this">
+            y:<input type="text" class="ShipInputY" VALUE="0">
+            x:<input type="text" class="ShipInputX" VALUE="0">
+            length: 3
+            </div>
+            <div id="flex-this">
+            y:<input type="text" class="ShipInputY" VALUE="1">
+            x:<input type="text" class="ShipInputX" VALUE="1">
+            length: 2
+            </div>
+            <div id="flex-this">
+            y:<input type="text" class="ShipInputY" VALUE="2">
+            x:<input type="text" class="ShipInputX" VALUE="2">
+            length: 4
+            </div>
+            <button class = "ConfirmPlayerNames">Start game</button>
+        </div>
+    </div>
+<div id="grid-container">
+<div id='gridPlayer1'></div>
+<div id='gridPlayer2'></div>
+    </div>
+<div id ='ShowTurn'>Turn: player1</div>
+    <script src="main.js"></script>
+    <script src="Display.js"></script>
+</body>
+</html>
